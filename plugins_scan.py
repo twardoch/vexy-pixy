@@ -20,8 +20,15 @@ import clang.cindex
 import yaml
 from clang.cindex import Config, Index
 from loguru import logger
-from plugins_utils import (FilterInfo, PluginInfo, PropertyDict, PropertyInfo,
-                           PropertyType, UIInfo, sort_dict_recursive)
+from plugins_utils import (
+    FilterInfo,
+    PluginInfo,
+    PropertyDict,
+    PropertyInfo,
+    PropertyType,
+    UIInfo,
+    sort_dict_recursive,
+)
 
 # Type aliases for better readability
 PropertyDict = dict[str, "PropertyInfo"]

@@ -2,12 +2,12 @@
 
 Apply a matte to the image based on its luminance
 
-| Input | Output |
-|--------|--------|
-| ![dog](../assets/img_in/dog.jpg) | ![dog_lumakeyer](../assets/img_out/dog_lumakeyer.jpg) |
+| Input                                  | Output                                                      |
+| -------------------------------------- | ----------------------------------------------------------- |
+| ![dog](../assets/img_in/dog.jpg)       | ![dog_lumakeyer](../assets/img_out/dog_lumakeyer.jpg)       |
 | ![female](../assets/img_in/female.jpg) | ![female_lumakeyer](../assets/img_out/female_lumakeyer.jpg) |
-| ![male](../assets/img_in/male.jpg) | ![male_lumakeyer](../assets/img_out/male_lumakeyer.jpg) |
-| ![tree](../assets/img_in/tree.jpg) | ![tree_lumakeyer](../assets/img_out/tree_lumakeyer.jpg) |
+| ![male](../assets/img_in/male.jpg)     | ![male_lumakeyer](../assets/img_out/male_lumakeyer.jpg)     |
+| ![tree](../assets/img_in/tree.jpg)     | ![tree_lumakeyer](../assets/img_out/tree_lumakeyer.jpg)     |
 
 ### Configuration
 

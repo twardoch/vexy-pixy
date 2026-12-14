@@ -5,7 +5,6 @@
 #
 # For technical reasons, this file is *NOT* reloaded automatically when you use
 # 'jekyll serve'. If you change this file, please restart the server process.
-
 # Site settings
 # These are used to personalize your new site. If you look in the HTML files,
 # you will see them accessed via {{ site.title }}, {{ site.github_repo }}, and so on.
@@ -18,20 +17,16 @@ author: Adam Twardoch
 url: https://twardoch.github.io/ibp # the base hostname & protocol for your site, e.g. http://example.com
 baseurl: "/ibp" # the subpath of your site, e.g. /blog
 logo: /assets/img/ibp-sm.png
-
 # Social
 repo: "https://github.com/twardoch/ibp"
 github_user: "twardoch"
 github_repo: "ibp"
 twitter: adamtwar
-
 # Theme configuration
 remote_theme: just-the-docs/just-the-docs
-
 # Enable or disable the site search
 # Supports true (default) or false
 search_enabled: true
-
 # Search config
 search:
   # Split pages into sections that can be searched individually
@@ -62,22 +57,17 @@ search:
   # If true, the search will focus on the search input when the page is loaded, and users can start typing immediately. This is useful when you have a search-centric site (like a search engine) or when you have hidden the search bar by default.
   # Supports true or false (default)
   # auto_focus_search: false
-
 # Enable or disable heading anchors
 heading_anchors: true
-
 # Aux links for the upper right navigation
 aux_links:
   "Image Batch Processor on GitHub":
     - "//github.com/twardoch/ibp"
-
 # Makes Aux links open in a new tab. Default is false
 aux_links_new_tab: false
-
 # Sort order for navigation links
 # nav_sort: case_insensitive # default, equivalent to nil
 nav_sort: case_sensitive # Capital letters sorted before lowercase
-
 # External navigation links
 # nav_external_links:
 #   - title:
@@ -92,15 +82,12 @@ nav_sort: case_sensitive # Capital letters sorted before lowercase
 # Note: The footer_content option is deprecated and will be removed in a future major release. Please use `_includes/footer_custom.html` for more robust
 # markup / liquid-based content.
 footer_content: "Copyright © 2025 Adam Twardoch. Distributed by an <a href=\"https://github.com/twardoch/ibp/tree/main/LICENSE\">MIT license</a>."
-
 # Back to top link
 back_to_top: true
 back_to_top_text: "Back to top"
-
 # Footer last edited timestamp
 last_edit_timestamp: true # show or hide edit time - page must have `last_modified_date` defined in the frontmatter
 last_edit_time_format: "%b %e %Y at %I:%M %p" # uses ruby's time format: https://ruby-doc.org/stdlib-2.7.0/libdoc/time/rdoc/Time.html
-
 # Footer "Edit this page on GitHub" link text
 gh_edit_link: true # show or hide edit this page link
 gh_edit_link_text: "Edit this page on GitHub"

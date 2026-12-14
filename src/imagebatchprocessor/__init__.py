@@ -10,6 +10,7 @@ except ImportError:
 # You can expose parts of your C++ application here if you create Python bindings.
 # For now, it's mainly for packaging the executable.
 
+
 def main():
     """
     Placeholder for a potential Python entry point.
@@ -21,7 +22,7 @@ def main():
 
     # This assumes the C++ executable is copied into this package directory by hatch_build.py
     package_dir = Path(__file__).parent
-    executable_name = "ibp" # Changed from ImageBatchProcessor
+    executable_name = "ibp"  # Changed from ImageBatchProcessor
     if sys.platform == "win32":
         executable_name += ".exe"
 
@@ -35,21 +36,39 @@ def main():
         except subprocess.CalledProcessError as e:
             print(f"Error running {executable_name}: {e}", file=sys.stderr)
             sys.exit(e.returncode)
-        except FileNotFoundError: # Should not happen if exists() check passed but good practice
-            print(f"Error: Executable '{executable_name}' not found at {executable_path}", file=sys.stderr)
+        except (
+            FileNotFoundError
+        ):  # Should not happen if exists() check passed but good practice
+            print(
+                f"Error: Executable '{executable_name}' not found at {executable_path}",
+                file=sys.stderr,
+            )
             sys.exit(1)
         except PermissionError:
-            print(f"Error: Permission denied when accessing '{executable_name}' at {executable_path}", file=sys.stderr)
+            print(
+                f"Error: Permission denied when accessing '{executable_name}' at {executable_path}",
+                file=sys.stderr,
+            )
             sys.exit(1)
         except OSError as e:
-            print(f"Error: OS error when accessing '{executable_name}' at {executable_path}: {e}", file=sys.stderr)
+            print(
+                f"Error: OS error when accessing '{executable_name}' at {executable_path}: {e}",
+                file=sys.stderr,
+            )
             sys.exit(1)
     else:
-        print(f"Error: Packaged executable '{executable_name}' not found in '{package_dir}'.", file=sys.stderr)
-        print("The package might not have been built correctly, or the C++ application was not found during the build.", file=sys.stderr)
+        print(
+            f"Error: Packaged executable '{executable_name}' not found in '{package_dir}'.",
+            file=sys.stderr,
+        )
+        print(
+            "The package might not have been built correctly, or the C++ application was not found during the build.",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     # This allows running the module as a script, e.g. python -m imagebatchprocessor
     # However, a console script entry point in pyproject.toml is usually preferred for user execution.
     main()

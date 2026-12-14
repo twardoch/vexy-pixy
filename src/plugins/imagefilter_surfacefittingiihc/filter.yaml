@@ -1,5 +1,4 @@
-description: Removes the artifacts due to a bad illumination using a surface fitting
-  approach
+description: Removes the artifacts due to a bad illumination using a surface fitting approach
 example:
   outputmode: 25
 id: ibp.imagefilter.surfacefittingiihc

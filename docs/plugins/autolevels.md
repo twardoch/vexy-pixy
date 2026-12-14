@@ -2,12 +2,12 @@
 
 Adjust the levels automatically
 
-| Input | Output |
-|--------|--------|
-| ![dog](../assets/img_in/dog.jpg) | ![dog_autolevels](../assets/img_out/dog_autolevels.jpg) |
+| Input                                  | Output                                                        |
+| -------------------------------------- | ------------------------------------------------------------- |
+| ![dog](../assets/img_in/dog.jpg)       | ![dog_autolevels](../assets/img_out/dog_autolevels.jpg)       |
 | ![female](../assets/img_in/female.jpg) | ![female_autolevels](../assets/img_out/female_autolevels.jpg) |
-| ![male](../assets/img_in/male.jpg) | ![male_autolevels](../assets/img_out/male_autolevels.jpg) |
-| ![tree](../assets/img_in/tree.jpg) | ![tree_autolevels](../assets/img_out/tree_autolevels.jpg) |
+| ![male](../assets/img_in/male.jpg)     | ![male_autolevels](../assets/img_out/male_autolevels.jpg)     |
+| ![tree](../assets/img_in/tree.jpg)     | ![tree_autolevels](../assets/img_out/tree_autolevels.jpg)     |
 
 ### Configuration
 

@@ -2,12 +2,12 @@
 
 Image filter plugin for bilateralfilter
 
-| Input | Output |
-|--------|--------|
-| ![dog](../assets/img_in/dog.jpg) | ![dog_bilateralfilter](../assets/img_out/dog_bilateralfilter.jpg) |
+| Input                                  | Output                                                                  |
+| -------------------------------------- | ----------------------------------------------------------------------- |
+| ![dog](../assets/img_in/dog.jpg)       | ![dog_bilateralfilter](../assets/img_out/dog_bilateralfilter.jpg)       |
 | ![female](../assets/img_in/female.jpg) | ![female_bilateralfilter](../assets/img_out/female_bilateralfilter.jpg) |
-| ![male](../assets/img_in/male.jpg) | ![male_bilateralfilter](../assets/img_out/male_bilateralfilter.jpg) |
-| ![tree](../assets/img_in/tree.jpg) | ![tree_bilateralfilter](../assets/img_out/tree_bilateralfilter.jpg) |
+| ![male](../assets/img_in/male.jpg)     | ![male_bilateralfilter](../assets/img_out/male_bilateralfilter.jpg)     |
+| ![tree](../assets/img_in/tree.jpg)     | ![tree_bilateralfilter](../assets/img_out/tree_bilateralfilter.jpg)     |
 
 ### Configuration
 

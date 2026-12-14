@@ -2,12 +2,12 @@
 
 Transforms the channels of the image into binary using an automatic threshold value
 
-| Input | Output |
-|--------|--------|
-| ![dog](../assets/img_in/dog.jpg) | ![dog_autothreshold](../assets/img_out/dog_autothreshold.jpg) |
+| Input                                  | Output                                                              |
+| -------------------------------------- | ------------------------------------------------------------------- |
+| ![dog](../assets/img_in/dog.jpg)       | ![dog_autothreshold](../assets/img_out/dog_autothreshold.jpg)       |
 | ![female](../assets/img_in/female.jpg) | ![female_autothreshold](../assets/img_out/female_autothreshold.jpg) |
-| ![male](../assets/img_in/male.jpg) | ![male_autothreshold](../assets/img_out/male_autothreshold.jpg) |
-| ![tree](../assets/img_in/tree.jpg) | ![tree_autothreshold](../assets/img_out/tree_autothreshold.jpg) |
+| ![male](../assets/img_in/male.jpg)     | ![male_autothreshold](../assets/img_out/male_autothreshold.jpg)     |
+| ![tree](../assets/img_in/tree.jpg)     | ![tree_autothreshold](../assets/img_out/tree_autothreshold.jpg)     |
 
 ### Configuration
 

@@ -1,5 +1,4 @@
-description: Removes the artifacts due to a bad illumination using a morphological
-  approach
+description: Removes the artifacts due to a bad illumination using a morphological approach
 example:
   featuresize: 150
   outputmode: 1

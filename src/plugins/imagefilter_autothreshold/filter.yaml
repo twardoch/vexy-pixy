@@ -1,5 +1,4 @@
-description: Transforms the channels of the image into binary using an automatic threshold
-  value
+description: Transforms the channels of the image into binary using an automatic threshold value
 example:
   affectedchannel: 1
   colormode: 2

@@ -1,6 +1,7 @@
 # TODO List: Git-Tag-Based Semversioning Implementation
 
 ## Phase 1: Version Management Infrastructure
+
 - [ ] Update pyproject.toml to use hatch-vcs for dynamic versioning
 - [ ] Configure git-tag-based version source in pyproject.toml
 - [ ] Remove hardcoded version references from Python code
@@ -11,6 +12,7 @@
 - [ ] Validate version consistency across all systems
 
 ## Phase 2: Comprehensive Test Suite
+
 - [ ] Integrate Google Test framework into CMake build system
 - [ ] Create C++ unit tests for core imgproc library
 - [ ] Add C++ unit tests for misc utilities
@@ -25,6 +27,7 @@
 - [ ] Set up test coverage reporting
 
 ## Phase 3: Local Build and Release Scripts
+
 - [ ] Create cross-platform build script (build.sh/build.ps1)
 - [ ] Create comprehensive test runner (test.sh/test.ps1)
 - [ ] Create local release preparation script (release.sh/release.ps1)
@@ -36,6 +39,7 @@
 - [ ] Configure pre-commit hooks
 
 ## Phase 4: GitHub Actions CI/CD Pipeline
+
 - [ ] Update GitHub Actions workflow for multiplatform builds
 - [ ] Configure Linux build matrix (Ubuntu 20.04, 22.04)
 - [ ] Configure macOS build matrix (Intel, Apple Silicon)
@@ -51,6 +55,7 @@
 - [ ] Configure GitHub Releases with changelogs
 
 ## Phase 5: Multiplatform Binary Distribution
+
 - [ ] Create self-contained executable packaging
 - [ ] Generate platform-specific installers
 - [ ] Create portable/AppImage formats
@@ -61,6 +66,7 @@
 - [ ] Write user installation documentation
 
 ## Testing and Validation
+
 - [ ] Test git tag-based version propagation
 - [ ] Validate multiplatform build consistency
 - [ ] Test release automation pipeline
@@ -71,6 +77,7 @@
 - [ ] Perform security vulnerability assessment
 
 ## Documentation
+
 - [ ] Update README with new build/test/release procedures
 - [ ] Create developer setup documentation
 - [ ] Document release process

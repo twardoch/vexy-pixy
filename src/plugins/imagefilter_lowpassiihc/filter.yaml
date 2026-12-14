@@ -1,5 +1,4 @@
-description: Removes the artifacts due to a bad illumination using a low pass filtering
-  approach
+description: Removes the artifacts due to a bad illumination using a low pass filtering approach
 example:
   featuresize: 50
   outputmode: 2

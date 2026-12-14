@@ -7,8 +7,8 @@ This guide explains how to complete the setup of the git-tag-based semantic vers
 The implementation is **complete** and ready to use! All the infrastructure has been set up. You just need to:
 
 1. **Enable the GitHub Actions workflow** (see steps below)
-2. **Create your first release** with `./release.sh 2.2.0`
-3. **Push the tag** to trigger automatic CI/CD
+1. **Create your first release** with `./release.sh 2.2.0`
+1. **Push the tag** to trigger automatic CI/CD
 
 ## 📋 Required Setup Steps
 
@@ -81,15 +81,15 @@ git push origin v2.2.0
 When you push a git tag (e.g., `v2.2.0`):
 
 1. **GitHub Actions** triggers the CI/CD pipeline
-2. **Multi-platform builds** on Ubuntu, macOS, and Windows
-3. **Comprehensive testing** (unit, integration, security)
-4. **Binary artifacts** created for all platforms
-5. **Python package** built and published to PyPI
-6. **GitHub Release** created with:
+1. **Multi-platform builds** on Ubuntu, macOS, and Windows
+1. **Comprehensive testing** (unit, integration, security)
+1. **Binary artifacts** created for all platforms
+1. **Python package** built and published to PyPI
+1. **GitHub Release** created with:
    - Automatic changelog generation
    - Platform-specific binary downloads
    - Release notes with commit history
-7. **Documentation** updated on GitHub Pages
+1. **Documentation** updated on GitHub Pages
 
 ## 📁 Project Structure
 
@@ -151,17 +151,19 @@ When you push a git tag (e.g., `v2.2.0`):
 ### Common Issues
 
 1. **Workflow not triggering**: Ensure `ci_cd.yml` is in the correct location
-2. **Build failures**: Check dependency installation for your platform
-3. **Permission errors**: Verify GitHub App has necessary permissions
-4. **Version conflicts**: Use `./release.sh` to ensure consistency
+1. **Build failures**: Check dependency installation for your platform
+1. **Permission errors**: Verify GitHub App has necessary permissions
+1. **Version conflicts**: Use `./release.sh` to ensure consistency
 
 ### Platform-Specific Notes
 
 **Linux/macOS:**
+
 - Install dependencies: `sudo apt-get install qtbase5-dev libopencv-dev libfreeimage-dev`
 - Or macOS: `brew install qt@5 opencv freeimage`
 
 **Windows:**
+
 - Requires Visual Studio with C++ tools
 - Dependencies managed via vcpkg in CI
 - Use PowerShell for `build.ps1` and `test.ps1`
@@ -169,13 +171,14 @@ When you push a git tag (e.g., `v2.2.0`):
 ### Getting Help
 
 1. Check the **WORK.md** for detailed progress documentation
-2. Review **PLAN.md** for architectural decisions
-3. Examine **TODO.md** for implementation details
-4. Run `./build.sh --help` or `./test.sh --help` for options
+1. Review **PLAN.md** for architectural decisions
+1. Examine **TODO.md** for implementation details
+1. Run `./build.sh --help` or `./test.sh --help` for options
 
 ## 📊 Success Metrics
 
 ✅ **Implemented Features:**
+
 - Git-tag-based semantic versioning
 - Comprehensive multi-platform CI/CD
 - Automated testing and security scanning
@@ -185,6 +188,7 @@ When you push a git tag (e.g., `v2.2.0`):
 - Documentation deployment
 
 🎯 **Ready for Production:**
+
 - Zero-touch releases from git tags
 - Multi-platform binary distribution
 - Automated changelog generation
@@ -194,9 +198,9 @@ When you push a git tag (e.g., `v2.2.0`):
 ## 🚀 Next Steps
 
 1. **Copy the workflow file** from template to enable CI/CD
-2. **Test the system** with a beta release: `./release.sh 2.2.0-beta.1`
-3. **Create your first production release**: `./release.sh 2.2.0`
-4. **Monitor the CI/CD pipeline** at your GitHub Actions page
-5. **Share your releases** with automatic binary distribution
+1. **Test the system** with a beta release: `./release.sh 2.2.0-beta.1`
+1. **Create your first production release**: `./release.sh 2.2.0`
+1. **Monitor the CI/CD pipeline** at your GitHub Actions page
+1. **Share your releases** with automatic binary distribution
 
 The system is **fully functional** and ready for production use! 🎉

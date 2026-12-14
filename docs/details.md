@@ -63,7 +63,7 @@ This directory contains the source code for the main application components, org
 #### [∞](#srcibpimagebatchprocessor) `src/ibp/imagebatchprocessor/`
 
 - **`CMakeLists.txt`**: Configures the build for the `ibp` executable, including linking against necessary libraries and setting target properties such as `AUTOMOC`, `AUTORCC`, and `AUTOUIC`.
-- **`imagebatchprocessor.qrc`**:  A Qt resource file that lists icons used by the application's user interface.
+- **`imagebatchprocessor.qrc`**: A Qt resource file that lists icons used by the application's user interface.
 - **`main.cpp`**: The entry point of the application. Initializes Qt resources, sets application name and style, handles configuration paths, and creates the main window.
 - **`mainwindow.h`**: The header file for the main application window. Defines the `MainWindow` class, including member variables, slots, and methods related to the UI, image processing, and plugin loading.
 - **`mainwindow.main.cpp`**: Implements the main functionality of the `MainWindow` class, including loading and unloading the main components, reloading image filter list presets, and handling resize, move, and show events.
@@ -153,14 +153,13 @@ Each plugin follows a similar structure:
 - **`filterwidget.ui`**: The Qt Designer UI file for the filter widget.
 - **`main.cpp`**: Contains the plugin entry point and functions for retrieving plugin information and creating filter instances.
 
-
 Okay, I can help you with that. Here's a detailed description of each plugin found in the `src/plugins/` directory of the Image Batch Processor (IBP) project, formatted in Markdown:
 
 ## [∞](#ibp-image-filter-plugins) IBP Image Filter Plugins
 
 This section describes the individual image filter plugins available in the Image Batch Processor. Each plugin is a dynamically loaded library that extends IBP's functionality by providing a specific image transformation.
 
-### [∞](#) 
+### [∞](#)
 
 ### [∞](#adaptive-manifold-filter) Adaptive Manifold Filter
 
@@ -170,8 +169,9 @@ This section describes the individual image filter plugins available in the Imag
 **Tags:** Smooth, Noise
 **Dependencies:** OpenCV (`opencv_ximgproc`)
 **Parameters:**
--   **Radius:** Controls the spatial extent of the smoothing.
--   **Edge Preservation:** Controls the degree to which edges are preserved during smoothing. Higher values preserve edges more effectively.
+
+- **Radius:** Controls the spatial extent of the smoothing.
+- **Edge Preservation:** Controls the degree to which edges are preserved during smoothing. Higher values preserve edges more effectively.
 
 **Implementation Details:**
 
@@ -184,9 +184,10 @@ The plugin uses the `cv::ximgproc::amFilter()` function from the OpenCV library 
 **Description:** Adds random noise to the image. The noise can be either uniformly or normally distributed. It can also be monochromatic or colored.
 **Tags:** Noise
 **Parameters:**
--   **Amount:** Controls the intensity of the added noise.
--   **Distribution:** Selects between uniform and Gaussian (normal) distribution for noise generation.
--   **Color Mode:** Toggles between monochromatic and color noise.
+
+- **Amount:** Controls the intensity of the added noise.
+- **Distribution:** Selects between uniform and Gaussian (normal) distribution for noise generation.
+- **Color Mode:** Toggles between monochromatic and color noise.
 
 **Implementation Details:**
 
@@ -199,13 +200,14 @@ The plugin generates random noise values using `qrand()` and scales them accordi
 **Description:** Automatically adjusts the image's levels to enhance contrast and brightness.
 **Tags:** Levels
 **Parameters:**
--   **Enhance Channels Separately:** If checked, it adjusts each color channel independently. Otherwise, it adjusts the luma channel.
--   **Adjust Midtones:** If checked, it allows adjustment of the midtones.
--   **Target Color Shadows:** The desired color for the shadows.
--   **Target Color Midtones:** The desired color for the midtones.
--   **Target Color Highlights:** The desired color for the highlights.
--   **Clipping Shadows:** Percentage of pixels to clip in the shadows.
--   **Clipping Highlights:** Percentage of pixels to clip in the highlights.
+
+- **Enhance Channels Separately:** If checked, it adjusts each color channel independently. Otherwise, it adjusts the luma channel.
+- **Adjust Midtones:** If checked, it allows adjustment of the midtones.
+- **Target Color Shadows:** The desired color for the shadows.
+- **Target Color Midtones:** The desired color for the midtones.
+- **Target Color Highlights:** The desired color for the highlights.
+- **Clipping Shadows:** Percentage of pixels to clip in the shadows.
+- **Clipping Highlights:** Percentage of pixels to clip in the highlights.
 
 **Implementation Details:**
 
@@ -218,9 +220,10 @@ The filter calculates histograms for the selected channels (RGB or Luma) and det
 **Description:** Converts the image to a binary (black and white) image using an automatically determined threshold value.
 **Tags:** Levels
 **Parameters:**
--   **Threshold Mode:** Either global thresholding using Otsu's method or local adaptive thresholding.
--   **Color Mode:** Toggles between working on the luma channel or each color channel separately.
--   **Affected Channels:** Allows selecting which channels (Luma/Red/Green/Blue/Alpha) are affected by the thresholding.
+
+- **Threshold Mode:** Either global thresholding using Otsu's method or local adaptive thresholding.
+- **Color Mode:** Toggles between working on the luma channel or each color channel separately.
+- **Affected Channels:** Allows selecting which channels (Luma/Red/Green/Blue/Alpha) are affected by the thresholding.
 
 **Implementation Details:**
 
@@ -233,9 +236,10 @@ The plugin uses either Otsu's global thresholding algorithm (`cv::threshold`) or
 **Description:** Automatically trims the image by removing transparent borders.
 **Tags:** Geometry
 **Parameters:**
--   **Reference:** Specifies the channel to use for determining transparency (Alpha or Luma).
--   **Threshold:** The threshold value to determine transparent pixels.
--   **Margins:** Additional margin to add around the trimmed area.
+
+- **Reference:** Specifies the channel to use for determining transparency (Alpha or Luma).
+- **Threshold:** The threshold value to determine transparent pixels.
+- **Margins:** Additional margin to add around the trimmed area.
 
 **Implementation Details:**
 
@@ -248,7 +252,8 @@ The plugin analyzes each pixel in the image based on the selected reference chan
 **Description:** Rotates the image by 90-degree increments.
 **Tags:** Geometry
 **Parameters:**
--   **Angle:** The angle of rotation in 90-degree increments (90, 180, 270).
+
+- **Angle:** The angle of rotation in 90-degree increments (90, 180, 270).
 
 **Implementation Details:**
 
@@ -261,8 +266,9 @@ The plugin performs a basic image rotation by swapping pixel coordinates or reve
 **Description:** Smooths the image while preserving edges using a bilateral filter.
 **Tags:** Smooth, Noise
 **Parameters:**
--   **Radius:** The spatial extent of the filter (sigma in the spatial domain).
--   **Edge Preservation:** Controls the degree to which edges are preserved (sigma in the range domain).
+
+- **Radius:** The spatial extent of the filter (sigma in the spatial domain).
+- **Edge Preservation:** Controls the degree to which edges are preserved (sigma in the range domain).
 
 **Implementation Details:**
 
@@ -275,7 +281,8 @@ The plugin utilizes the `cv::bilateralFilter()` function from the OpenCV library
 **Description:** Applies a simple box blur to the image.
 **Tags:** Smooth, Noise
 **Parameters:**
--   **Radius:** The radius of the box blur kernel.
+
+- **Radius:** The radius of the box blur kernel.
 
 **Implementation Details:**
 
@@ -288,10 +295,11 @@ The plugin uses the `cv::blur()` function from the OpenCV library to apply a nor
 **Description:** Adjusts the brightness and contrast of the image.
 **Tags:** Levels
 **Parameters:**
--   **Working Channel:** Selects which channel to work on (RGB, Red, Green, Blue, Alpha).
--   **Brightness:** Adjusts the brightness level.
--   **Contrast:** Adjusts the contrast level.
--   **Use Soft Mode:** Enables a non-linear adjustment for a softer look.
+
+- **Working Channel:** Selects which channel to work on (RGB, Red, Green, Blue, Alpha).
+- **Brightness:** Adjusts the brightness level.
+- **Contrast:** Adjusts the contrast level.
+- **Use Soft Mode:** Enables a non-linear adjustment for a softer look.
 
 **Implementation Details:**
 
@@ -304,10 +312,11 @@ The plugin computes lookup tables (LUTs) based on the brightness and contrast pa
 **Description:** Adjusts the color balance of the image by modifying the levels of the red, green, and blue channels independently for shadows, midtones, and highlights.
 **Tags:** Color
 **Parameters:**
--   **Shadows Red, Green, Blue:** Adjusts the red, green, and blue components of the shadows.
--   **Midtones Red, Green, Blue:** Adjusts the red, green, and blue components of the midtones.
--   **Highlights Red, Green, Blue:** Adjusts the red, green, and blue components of the highlights.
--   **Preserve Luminosity:** Attempts to preserve the overall image luminosity during adjustments.
+
+- **Shadows Red, Green, Blue:** Adjusts the red, green, and blue components of the shadows.
+- **Midtones Red, Green, Blue:** Adjusts the red, green, and blue components of the midtones.
+- **Highlights Red, Green, Blue:** Adjusts the red, green, and blue components of the highlights.
+- **Preserve Luminosity:** Attempts to preserve the overall image luminosity during adjustments.
 
 **Implementation Details:**
 
@@ -332,11 +341,12 @@ The plugin utilizes the `cv::decolor()` function from the OpenCV library, which 
 **Description:** Overlays a solid color on the image, allowing for various blending modes and opacity adjustments.
 **Tags:** Composition
 **Parameters:**
--   **Color:** The color of the overlay layer.
--   **Position:** Specifies whether the color layer is placed in front of, behind, or inside the image.
--   **Color Composition Mode:** The blending mode to use for combining the color layer with the image.
--   **Opacity:** The opacity of the color layer.
--   **Geometric Transformations:** Allows applying affine transformations (translation, scaling, rotation, shearing) to the color layer.
+
+- **Color:** The color of the overlay layer.
+- **Position:** Specifies whether the color layer is placed in front of, behind, or inside the image.
+- **Color Composition Mode:** The blending mode to use for combining the color layer with the image.
+- **Opacity:** The opacity of the color layer.
+- **Geometric Transformations:** Allows applying affine transformations (translation, scaling, rotation, shearing) to the color layer.
 
 **Implementation Details:**
 
@@ -362,10 +372,11 @@ The plugin uses the `cv::decolor()` function from the OpenCV library, which effe
 **Tags:** Levels
 **Dependencies:** Eigen3
 **Parameters:**
--   **Working Channel:** Selects the channel to adjust (Luma, Red, Green, Blue, Alpha).
--   **Interpolation Mode:** Specifies the type of spline interpolation (Flat, Linear, Smooth).
--   **Knots:** Allows adding, removing, and repositioning control points on the curve.
--   **Inverted:** Inverts the curve.
+
+- **Working Channel:** Selects the channel to adjust (Luma, Red, Green, Blue, Alpha).
+- **Interpolation Mode:** Specifies the type of spline interpolation (Flat, Linear, Smooth).
+- **Knots:** Allows adding, removing, and repositioning control points on the curve.
+- **Inverted:** Inverts the curve.
 
 **Implementation Details:**
 
@@ -379,7 +390,8 @@ The plugin utilizes spline interpolation (nearest neighbor, linear, or cubic) to
 **Tags:** Smooth, Noise
 **Dependencies:** OpenCV (`opencv_xphoto`)
 **Parameters:**
--   **Strength:** Controls the intensity of the denoising effect.
+
+- **Strength:** Controls the intensity of the denoising effect.
 
 **Implementation Details:**
 The plugin uses the `cv::xphoto::dctDenoising()` function from the OpenCV library to apply a non-local means denoising algorithm in the DCT domain.
@@ -404,8 +416,9 @@ The plugin converts the image to HSL color space, sets the saturation channel to
 **Tags:** Smooth, Noise
 **Dependencies:** OpenCV (`opencv_ximgproc`)
 **Parameters:**
--   **Radius:** Controls the spatial extent of the smoothing.
--   **Edge Preservation:** Controls the degree to which edges are preserved.
+
+- **Radius:** Controls the spatial extent of the smoothing.
+- **Edge Preservation:** Controls the degree to which edges are preserved.
 
 **Implementation Details:**
 
@@ -430,7 +443,8 @@ The plugin computes the image histogram, calculates the cumulative distribution 
 **Description:** Flips the image horizontally, vertically, or both.
 **Tags:** Geometry
 **Parameters:**
--   **Direction:** Specifies the flip direction (Horizontal, Vertical, Both).
+
+- **Direction:** Specifies the flip direction (Horizontal, Vertical, Both).
 
 **Implementation Details:**
 
@@ -444,8 +458,9 @@ The plugin performs a simple pixel swapping operation to flip the image along th
 **Tags:** Smooth, Noise
 **Dependencies:** OpenCV (`opencv_ximgproc`)
 **Parameters:**
--   **Radius:** Controls the spatial extent of the smoothing.
--   **Edge Preservation:** Controls the degree to which edges are preserved.
+
+- **Radius:** Controls the spatial extent of the smoothing.
+- **Edge Preservation:** Controls the degree to which edges are preserved.
 
 **Implementation Details:**
 
@@ -458,14 +473,15 @@ The plugin utilizes the `cv::ximgproc::guidedFilter()` function from the OpenCV 
 **Description:** Replaces colors in the image based on their HSL values, allowing for hue, saturation, and lightness adjustments using curves.
 **Tags:** Color
 **Parameters:**
--   **Hue/Saturation/Lightness Curves:** Allow defining the mapping from input to output values for each HSL channel using spline interpolation.
--   **Interpolation Mode:** Specifies the type of spline interpolation (Flat, Linear, Smooth).
--   **Inverted:** Inverts the curves.
--   **Output Mode:** Selects between outputting the keyed image or the generated matte.
--   **Preblur Radius:** Applies a gaussian blur to the input image before processing.
--   **Colorize:** Replaces colors with a single hue and saturation.
--   **Relative Hue/Saturation/Lightness:** Adjusts the hue, saturation, and lightness relative to the original values.
--   **Absolute Hue/Saturation:** Sets the hue and saturation to absolute values.
+
+- **Hue/Saturation/Lightness Curves:** Allow defining the mapping from input to output values for each HSL channel using spline interpolation.
+- **Interpolation Mode:** Specifies the type of spline interpolation (Flat, Linear, Smooth).
+- **Inverted:** Inverts the curves.
+- **Output Mode:** Selects between outputting the keyed image or the generated matte.
+- **Preblur Radius:** Applies a gaussian blur to the input image before processing.
+- **Colorize:** Replaces colors with a single hue and saturation.
+- **Relative Hue/Saturation/Lightness:** Adjusts the hue, saturation, and lightness relative to the original values.
+- **Absolute Hue/Saturation:** Sets the hue and saturation to absolute values.
 
 **Implementation Details:**
 
@@ -478,11 +494,12 @@ The plugin converts the image to HSL color space, applies the specified curves t
 **Description:** Generates a matte (alpha channel) based on the HSL values of the input image.
 **Tags:** Keying
 **Parameters:**
--   **Hue/Saturation/Lightness Curves:** Allow defining the opacity (matte) based on the hue, saturation, and lightness values.
--   **Interpolation Mode:** Specifies the type of spline interpolation (Flat, Linear, Smooth).
--   **Inverted:** Inverts the curves.
--   **Output Mode:** Selects between outputting the keyed image or the generated matte.
--   **Preblur Radius:** Applies a gaussian blur to the input image before processing.
+
+- **Hue/Saturation/Lightness Curves:** Allow defining the opacity (matte) based on the hue, saturation, and lightness values.
+- **Interpolation Mode:** Specifies the type of spline interpolation (Flat, Linear, Smooth).
+- **Inverted:** Inverts the curves.
+- **Output Mode:** Selects between outputting the keyed image or the generated matte.
+- **Preblur Radius:** Applies a gaussian blur to the input image before processing.
 
 **Implementation Details:**
 
@@ -508,19 +525,20 @@ This filter simply returns the input image without any modifications. It can be 
 **Tags:** Illumination
 **Dependencies:** OpenCV (`opencv_ximgproc`, `opencv_photo`)
 **Parameters:**
--   **Noise Reduction:** Controls the amount of noise reduction applied before processing.
--   **Mask Expansion:** Controls the expansion of the mask used for inpainting.
--   **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
+
+- **Noise Reduction:** Controls the amount of noise reduction applied before processing.
+- **Mask Expansion:** Controls the expansion of the mask used for inpainting.
+- **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
 
 **Implementation Details:**
 
 This filter uses a combination of techniques to correct illumination inhomogeneity:
 
 1. **Noise Reduction:** Applies a bilateral filter to reduce noise in the input image.
-2. **Adaptive Thresholding:** Creates a mask based on adaptive thresholding of the luma channel.
-3. **Mask Expansion:** Erodes the mask to exclude areas with unwanted noise.
-4. **Inpainting:** Employs the Navier-Stokes inpainting algorithm (`cv::inpaint`) to fill in the masked areas of the luma channel, effectively estimating the background illumination.
-5. **IIH Correction:** Uses the inpainted image as a correction model to adjust the original image.
+1. **Adaptive Thresholding:** Creates a mask based on adaptive thresholding of the luma channel.
+1. **Mask Expansion:** Erodes the mask to exclude areas with unwanted noise.
+1. **Inpainting:** Employs the Navier-Stokes inpainting algorithm (`cv::inpaint`) to fill in the masked areas of the luma channel, effectively estimating the background illumination.
+1. **IIH Correction:** Uses the inpainted image as a correction model to adjust the original image.
 
 ### [∞](#itk-n4-iih-correction) ITK N4 IIH Correction
 
@@ -530,19 +548,20 @@ This filter uses a combination of techniques to correct illumination inhomogenei
 **Tags:** Illumination
 **Dependencies:** ITK
 **Parameters:**
--   **Grid Size:** Controls the number of control points in the B-spline grid used for bias field estimation.
--   **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
+
+- **Grid Size:** Controls the number of control points in the B-spline grid used for bias field estimation.
+- **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
 
 **Implementation Details:**
 
 This filter uses the ITK library's N4BiasFieldCorrectionImageFilter to estimate and correct the illumination inhomogeneity. It involves the following steps:
 
 1. **Image Preparation:** The input image is converted to grayscale and resampled to a smaller size if necessary.
-2. **N4 Bias Field Correction:** The ITK N4 algorithm is applied to estimate the bias field.
-3. **B-Spline Interpolation:** A B-spline interpolator is used to create a smooth bias field from the estimated control points.
-4. **Least Squares Fitting:** A least squares fitting is performed to find a linear relationship between the original image and the estimated bias field.
-5. **IIH Correction:** The linear relationship is used to correct the illumination inhomogeneity in the original image.
-6. **Output:** The corrected image, the mask, or the IIH correction model can be outputted.
+1. **N4 Bias Field Correction:** The ITK N4 algorithm is applied to estimate the bias field.
+1. **B-Spline Interpolation:** A B-spline interpolator is used to create a smooth bias field from the estimated control points.
+1. **Least Squares Fitting:** A least squares fitting is performed to find a linear relationship between the original image and the estimated bias field.
+1. **IIH Correction:** The linear relationship is used to correct the illumination inhomogeneity in the original image.
+1. **Output:** The corrected image, the mask, or the IIH correction model can be outputted.
 
 ### [∞](#levels) Levels
 
@@ -551,12 +570,13 @@ This filter uses the ITK library's N4BiasFieldCorrectionImageFilter to estimate 
 **Description:** Adjusts the black point, white point, and gamma of the image.
 **Tags:** Levels
 **Parameters:**
--   **Working Channel:** Selects the channel to adjust (Luma, Red, Green, Blue, Alpha).
--   **Input Black Point:** Sets the black point for the input levels.
--   **Input Gamma:** Adjusts the gamma correction (midtones).
--   **Input White Point:** Sets the white point for the input levels.
--   **Output Black Point:** Sets the black point for the output levels.
--   **Output White Point:** Sets the white point for the output levels.
+
+- **Working Channel:** Selects the channel to adjust (Luma, Red, Green, Blue, Alpha).
+- **Input Black Point:** Sets the black point for the input levels.
+- **Input Gamma:** Adjusts the gamma correction (midtones).
+- **Input White Point:** Sets the white point for the input levels.
+- **Output Black Point:** Sets the black point for the output levels.
+- **Output White Point:** Sets the white point for the output levels.
 
 **Implementation Details:**
 
@@ -569,8 +589,9 @@ The filter generates lookup tables (LUTs) based on the input and output levels a
 **Description:** Corrects illumination inhomogeneity using a low-pass filtering approach.
 **Tags:** Illumination
 **Parameters:**
--   **Feature Size:** Controls the size of the low-pass filter kernel.
--   **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
+
+- **Feature Size:** Controls the size of the low-pass filter kernel.
+- **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
 
 **Implementation Details:**
 
@@ -583,11 +604,12 @@ This filter applies a low-pass filter (using a box blur in this implementation) 
 **Description:** Generates a matte (alpha channel) based on the luma values of the input image.
 **Tags:** Keying
 **Parameters:**
--   **Luma Curve:** Allows defining the mapping from luma values to opacity values using spline interpolation.
--   **Interpolation Mode:** Specifies the type of spline interpolation (Flat, Linear, Smooth).
--   **Inverted:** Inverts the curve.
--   **Output Mode:** Selects between outputting the keyed image or the generated matte.
--   **Preblur Radius:** Applies a gaussian blur to the input image before processing.
+
+- **Luma Curve:** Allows defining the mapping from luma values to opacity values using spline interpolation.
+- **Interpolation Mode:** Specifies the type of spline interpolation (Flat, Linear, Smooth).
+- **Inverted:** Inverts the curve.
+- **Output Mode:** Selects between outputting the keyed image or the generated matte.
+- **Preblur Radius:** Applies a gaussian blur to the input image before processing.
 
 **Implementation Details:**
 
@@ -600,7 +622,8 @@ Similar to the HSL Keyer, but it operates solely on the luma channel to generate
 **Description:** Applies a median filter to smooth the image and reduce noise.
 **Tags:** Smooth, Noise
 **Parameters:**
--   **Radius:** Controls the radius of the median filter kernel.
+
+- **Radius:** Controls the radius of the median filter kernel.
 
 **Implementation Details:**
 
@@ -613,8 +636,9 @@ The plugin uses the `cv::medianBlur()` function from the OpenCV library to apply
 **Description:** Corrects illumination inhomogeneity using morphological operations.
 **Tags:** Illumination
 **Parameters:**
--   **Feature Size:** Controls the size of the structuring element used in morphological operations.
--   **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
+
+- **Feature Size:** Controls the size of the structuring element used in morphological operations.
+- **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
 
 **Implementation Details:**
 
@@ -627,13 +651,14 @@ This filter uses morphological closing (dilation followed by erosion) to estimat
 **Description:** Applies basic morphological operations to the image.
 **Tags:** Morphology
 **Parameters:**
--   **Modify RGB:** Toggles whether to apply the operation to the RGB channels.
--   **Modify Alpha:** Toggles whether to apply the operation to the alpha channel.
--   **Morphology Operation:** Selects the type of morphological operation (Dilation, Erosion, Closing, Opening).
--   **Kernel Shape:** Selects the shape of the structuring element (Ellipse, Rectangle, Diamond, Octagon, Plus, Cross, Ring).
--   **Horizontal Radius:** Controls the horizontal radius of the structuring element.
--   **Vertical Radius:** Controls the vertical radius of the structuring element.
--   **Lock Radius:** Locks the horizontal and vertical radii together.
+
+- **Modify RGB:** Toggles whether to apply the operation to the RGB channels.
+- **Modify Alpha:** Toggles whether to apply the operation to the alpha channel.
+- **Morphology Operation:** Selects the type of morphological operation (Dilation, Erosion, Closing, Opening).
+- **Kernel Shape:** Selects the shape of the structuring element (Ellipse, Rectangle, Diamond, Octagon, Plus, Cross, Ring).
+- **Horizontal Radius:** Controls the horizontal radius of the structuring element.
+- **Vertical Radius:** Controls the vertical radius of the structuring element.
+- **Lock Radius:** Locks the horizontal and vertical radii together.
 
 **Implementation Details:**
 
@@ -647,7 +672,8 @@ The plugin uses OpenCV's `cv::morphologyEx()` function along with custom functio
 **Tags:** Smooth, Noise
 **Dependencies:** OpenCV (`opencv_photo`)
 **Parameters:**
--   **Strength:** Controls the intensity of the denoising effect.
+
+- **Strength:** Controls the intensity of the denoising effect.
 
 **Implementation Details:**
 The plugin uses the `cv::fastNlMeansDenoisingColored()` function from the OpenCV library to apply a non-local means denoising algorithm, which effectively reduces noise while preserving image details.
@@ -659,8 +685,9 @@ The plugin uses the `cv::fastNlMeansDenoisingColored()` function from the OpenCV
 **Description:** Corrects illumination inhomogeneity by applying a perspective transformation to a blurred version of the image.
 **Tags:** Illumination
 **Parameters:**
--   **Image:** The image to be used for creating a perspective transformation.
--   **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
+
+- **Image:** The image to be used for creating a perspective transformation.
+- **Output Mode:** Selects between different output modes (Corrected Image Mode 1, Corrected Image Mode 2, IIH Correction Model).
 
 **Implementation Details:**
 
@@ -673,13 +700,14 @@ This filter uses a user-provided image to estimate a perspective transformation 
 **Description:** Resizes the image to a new size without resampling.
 **Tags:** Geometry
 **Parameters:**
--   **Width:** The new width of the image.
--   **Height:** The new height of the image.
--   **Width Mode:** Specifies how the width is interpreted (Percent, Pixels, Keep Aspect Ratio).
--   **Height Mode:** Specifies how the height is interpreted (Percent, Pixels, Keep Aspect Ratio).
--   **Resize Mode:** Selects between absolute resizing and relative resizing.
--   **Anchor Position:** Specifies the anchor point for resizing.
--   **Background Color:** The color to use for the background when resizing.
+
+- **Width:** The new width of the image.
+- **Height:** The new height of the image.
+- **Width Mode:** Specifies how the width is interpreted (Percent, Pixels, Keep Aspect Ratio).
+- **Height Mode:** Specifies how the height is interpreted (Percent, Pixels, Keep Aspect Ratio).
+- **Resize Mode:** Selects between absolute resizing and relative resizing.
+- **Anchor Position:** Specifies the anchor point for resizing.
+- **Background Color:** The color to use for the background when resizing.
 
 **Implementation Details:**
 This filter simply changes the dimensions of the image without resampling the pixel data. The new image can be filled with a background color, and the anchor position determines how the original image is placed within the new dimensions.
@@ -691,11 +719,12 @@ This filter simply changes the dimensions of the image without resampling the pi
 **Description:** Adds a texture layer to the image.
 **Tags:** Composition
 **Parameters:**
--   **Image:** The image to be used as the texture.
--   **Position:** Specifies whether the texture layer is placed in front of, behind, or inside the image.
--   **Color Composition Mode:** The blending mode to use for combining the texture layer with the image.
--   **Opacity:** The opacity of the texture layer.
--   **Geometric Transformations:** Allows applying affine transformations (translation, scaling, rotation, shearing) to the texture layer.
+
+- **Image:** The image to be used as the texture.
+- **Position:** Specifies whether the texture layer is placed in front of, behind, or inside the image.
+- **Color Composition Mode:** The blending mode to use for combining the texture layer with the image.
+- **Opacity:** The opacity of the texture layer.
+- **Geometric Transformations:** Allows applying affine transformations (translation, scaling, rotation, shearing) to the texture layer.
 
 **Implementation Details:**
 
@@ -708,14 +737,11 @@ The plugin creates an image from the texture and applies the specified blending 
 **Description:** Applies a threshold to the image channels.
 **Tags:** Levels
 **Parameters:**
--   **Color Mode:** Toggles between working on the luma channel or each color channel separately.
--   **Affected Channels:** Allows selecting which channels (Luma/Red/Green/Blue/Alpha) are affected by the thresholding.
--   **Threshold:** The threshold value for each channel.
+
+- **Color Mode:** Toggles between working on the luma channel or each color channel separately.
+- **Affected Channels:** Allows selecting which channels (Luma/Red/Green/Blue/Alpha) are affected by the thresholding.
+- **Threshold:** The threshold value for each channel.
 
 **Implementation Details:**
 
 The plugin applies a simple thresholding operation to each selected channel. Pixel values above the threshold are set to 255, and values below or equal to the threshold are set to 0.
-
-
-
-

@@ -9,14 +9,18 @@ import pytest
 try:
     import imagebatchprocessor
 except ImportError:
-    imagebatchprocessor = None # Handle case where package isn't built/installed yet
+    imagebatchprocessor = None  # Handle case where package isn't built/installed yet
+
 
 def test_package_import():
     """
     Tests if the main package can be imported.
     This is a very basic check.
     """
-    assert imagebatchprocessor is not None, "Package 'imagebatchprocessor' could not be imported."
+    assert imagebatchprocessor is not None, (
+        "Package 'imagebatchprocessor' could not be imported."
+    )
+
 
 def test_package_metadata():
     """
@@ -29,16 +33,27 @@ def test_package_metadata():
         # Further checks on version format could be added if hatch-vcs is set up
         # e.g. assert re.match(r"\d+\.\d+\.\d+", version)
     except importlib.metadata.PackageNotFoundError:
-        pytest.fail("Package 'imagebatchprocessor' not found by importlib.metadata. Is it installed?")
+        pytest.fail(
+            "Package 'imagebatchprocessor' not found by importlib.metadata. Is it installed?"
+        )
 
-@pytest.mark.skipif(imagebatchprocessor is None, reason="Package not importable, skipping entry point test")
+
+@pytest.mark.skipif(
+    imagebatchprocessor is None,
+    reason="Package not importable, skipping entry point test",
+)
 def test_main_entry_point_exists():
     """
     Checks if the main function, intended as the entry point, exists.
     """
-    assert hasattr(imagebatchprocessor, "main"), "The package 'imagebatchprocessor' does not have a 'main' function."
+    assert hasattr(imagebatchprocessor, "main"), (
+        "The package 'imagebatchprocessor' does not have a 'main' function."
+    )
 
-@pytest.mark.skipif(imagebatchprocessor is None, reason="Package not importable, skipping CLI test")
+
+@pytest.mark.skipif(
+    imagebatchprocessor is None, reason="Package not importable, skipping CLI test"
+)
 @mock.patch("subprocess.run")
 @mock.patch("sys.exit")
 @mock.patch("builtins.print")
@@ -60,24 +75,31 @@ def test_cli_entry_point_simulation_success(mock_print, mock_exit, mock_subproce
     # For now, let's assume imagebatchprocessor.main() can be called and we mock subprocess.run.
 
     # Simulate a successful run of the C++ application
-    mock_subprocess_run.return_value = subprocess.CompletedProcess(args=["ibp"], returncode=0)
+    mock_subprocess_run.return_value = subprocess.CompletedProcess(
+        args=["ibp"], returncode=0
+    )
 
     try:
         imagebatchprocessor.main()
     except Exception as e:
         pytest.fail(f"imagebatchprocessor.main() raised an unexpected exception: {e}")
 
-    mock_subprocess_run.assert_called_once() # Check that subprocess.run was called
+    mock_subprocess_run.assert_called_once()  # Check that subprocess.run was called
     # We can add more specific assertions about the call if needed, e.g.,
     # mock_subprocess_run.assert_called_with([mock.ANY], check=True) # mock.ANY because path is dynamic
 
-    mock_exit.assert_not_called() # Ensure sys.exit wasn't called on success path
+    mock_exit.assert_not_called()  # Ensure sys.exit wasn't called on success path
 
-@pytest.mark.skipif(imagebatchprocessor is None, reason="Package not importable, skipping CLI test")
+
+@pytest.mark.skipif(
+    imagebatchprocessor is None, reason="Package not importable, skipping CLI test"
+)
 @mock.patch("subprocess.run")
 @mock.patch("sys.exit")
 @mock.patch("builtins.print")
-def test_cli_entry_point_simulation_app_not_found(mock_print, mock_exit, mock_subprocess_run):
+def test_cli_entry_point_simulation_app_not_found(
+    mock_print, mock_exit, mock_subprocess_run
+):
     """
     Simulates the scenario where the C++ application is not found by the Python entry point.
     """
@@ -120,7 +142,7 @@ def test_cli_entry_point_simulation_app_not_found(mock_print, mock_exit, mock_su
 
         # Let's assume `from pathlib import Path` is used in `imagebatchprocessor/__init__.py`.
         # And let the name of the executable be determined.
-        executable_name = "ibp" # Changed from ImageBatchProcessor
+        executable_name = "ibp"  # Changed from ImageBatchProcessor
         if sys.platform == "win32":
             executable_name += ".exe"
 
@@ -135,7 +157,7 @@ def test_cli_entry_point_simulation_app_not_found(mock_print, mock_exit, mock_su
 
         # Check that print was called with an error message (adapt message as needed)
         # This is fragile as it depends on the exact print message.
-        args, kwargs = mock_print.call_args_list[-1] # Get the last call to print
+        args, kwargs = mock_print.call_args_list[-1]  # Get the last call to print
         assert "Error: Packaged executable" in args[0]
         assert f"'{executable_name}' not found" in args[0]
 
@@ -149,12 +171,15 @@ def test_cli_entry_point_simulation_app_not_found(mock_print, mock_exit, mock_su
 # which is more of an integration test for later.
 # For now, these unit tests for the Python part are a good start.
 
+
 def find_executable_script():
     """Tries to find the installed 'imagebatchprocessor' script."""
     # This could be more robust, e.g. checking sys.prefix or user bin paths
     # if shutil.which is not sufficient on all platforms/CI environments.
     import shutil
+
     return shutil.which("imagebatchprocessor")
+
 
 @pytest.mark.integration
 def test_cli_application_version():
@@ -174,13 +199,18 @@ def test_cli_application_version():
         # This assumes that `python -m imagebatchprocessor --version` will pass args to the C++ app
         # which our `imagebatchprocessor.main()` does.
         command_to_run = [sys.executable, "-m", "imagebatchprocessor", "--version"]
-        print(f"Executable script not found by shutil.which, trying: {' '.join(command_to_run)}")
-
+        print(
+            f"Executable script not found by shutil.which, trying: {' '.join(command_to_run)}"
+        )
 
     try:
-        result = subprocess.run(command_to_run, capture_output=True, text=True, check=False, timeout=30)
+        result = subprocess.run(
+            command_to_run, capture_output=True, text=True, check=False, timeout=30
+        )
     except FileNotFoundError:
-        pytest.fail(f"Failed to run command: {' '.join(command_to_run)}. Executable not found or not in PATH.")
+        pytest.fail(
+            f"Failed to run command: {' '.join(command_to_run)}. Executable not found or not in PATH."
+        )
     except subprocess.TimeoutExpired:
         pytest.fail(f"Command {' '.join(command_to_run)} timed out.")
 
@@ -190,15 +220,18 @@ def test_cli_application_version():
     print(f"Stderr:\n{result.stderr}")
     print("--- End of command output ---")
 
-    assert result.returncode == 0, \
+    assert result.returncode == 0, (
         f"Command {' '.join(command_to_run)} failed with exit code {result.returncode}.\nStderr: {result.stderr}"
+    )
 
     # QCommandLineParser usually prints version to stdout for --version.
     # The version in main.cpp is hardcoded as "1.0.0" via a.setApplicationVersion("1.0.0");
     # The name is "Image Batch Processor".
     # Output of --version for QCommandLineParser is typically "<AppName> <version>"
-    assert "Image Batch Processor 1.0.0" in result.stdout or "ibp 1.0.0" in result.stdout, \
-        f"Expected version string not found in stdout. Got: {result.stdout}"
+    assert (
+        "Image Batch Processor 1.0.0" in result.stdout or "ibp 1.0.0" in result.stdout
+    ), f"Expected version string not found in stdout. Got: {result.stdout}"
+
 
 @pytest.mark.integration
 def test_cli_application_help():
@@ -213,9 +246,13 @@ def test_cli_application_help():
         command_to_run = [sys.executable, "-m", "imagebatchprocessor", "--help"]
 
     try:
-        result = subprocess.run(command_to_run, capture_output=True, text=True, check=False, timeout=30)
+        result = subprocess.run(
+            command_to_run, capture_output=True, text=True, check=False, timeout=30
+        )
     except FileNotFoundError:
-        pytest.fail(f"Failed to run command: {' '.join(command_to_run)}. Executable not found or not in PATH.")
+        pytest.fail(
+            f"Failed to run command: {' '.join(command_to_run)}. Executable not found or not in PATH."
+        )
     except subprocess.TimeoutExpired:
         pytest.fail(f"Command {' '.join(command_to_run)} timed out.")
 
@@ -225,14 +262,18 @@ def test_cli_application_help():
     print(f"Stderr:\n{result.stderr}")
     print("--- End of command output ---")
 
-    assert result.returncode == 0, \
+    assert result.returncode == 0, (
         f"Command {' '.join(command_to_run)} failed with exit code {result.returncode}.\nStderr: {result.stderr}"
+    )
     # Check for some common help text elements.
     # QCommandLineParser output for --help includes "Usage:", "Options:", "Arguments:"
     assert "Usage:" in result.stdout, "Help output should contain 'Usage:'"
     assert "Options:" in result.stdout, "Help output should contain 'Options:'"
     # The application description is "Image Batch Processor"
-    assert "Image Batch Processor" in result.stdout, "Help output should contain application description"
+    assert "Image Batch Processor" in result.stdout, (
+        "Help output should contain application description"
+    )
+
 
 # To run integration tests: pytest -m integration
 # To run all tests: pytest

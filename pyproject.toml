@@ -10,37 +10,37 @@ readme = "README.md"
 requires-python = ">=3.8"
 license = "MIT"
 authors = [
-    { name = "Deif Lou", email = "deif.lou@example.com" },
-    { name = "Adam Twardoch", email = "adam.twardoch@example.com" },
+  { name = "Deif Lou", email = "deif.lou@example.com" },
+  { name = "Adam Twardoch", email = "adam.twardoch@example.com" },
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License", # Assuming MIT
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: C++",
-    "Operating System :: OS Independent", # Will aim for this
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License", # Assuming MIT
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: C++",
+  "Operating System :: OS Independent",     # Will aim for this
 ]
 dependencies = [
-    # No runtime Python dependencies for the core app yet,
-    # but might add some for utility scripts or wrappers later.
+  # No runtime Python dependencies for the core app yet,
+  # but might add some for utility scripts or wrappers later.
 ]
 
 [project.optional-dependencies]
 dev = [
-    "ruff",
-    "mypy",
-    "pytest",
-    "pytest-cov",
-    "pytest-benchmark",
-    "pre-commit",
-    "build",
-    "twine",
+  "ruff",
+  "mypy",
+  "pytest",
+  "pytest-cov",
+  "pytest-benchmark",
+  "pre-commit",
+  "build",
+  "twine",
 ]
 
 [project.urls]
@@ -62,7 +62,7 @@ path = "hatch_build.py:CustomBuildHook"
 [tool.ruff]
 line-length = 88
 select = ["E", "F", "W", "I", "UP", "PL", "TID"]
-ignore = ["E501"] # Handled by formatter
+ignore = ["E501"]                                # Handled by formatter
 
 [tool.ruff.format]
 quote-style = "double"
@@ -76,9 +76,7 @@ warn_unused_configs = true
 [tool.pytest.ini_options]
 minversion = "6.0"
 addopts = "-ra -q"
-testpaths = [
-    "tests",
-]
+testpaths = ["tests"]
 
 # Configuration for uv (optional, but good practice)
 [tool.uv.sources]

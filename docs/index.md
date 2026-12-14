@@ -9,7 +9,7 @@ The [Image Batch Processor (IBP)](https://github.com/twardoch/ibp) is a cross-pl
 
 ## ☛ [Download unsigned DMG for macOS](https://github.com/twardoch/ibp/raw/refs/heads/master/dist/ImageBatchProcessor.dmg)
 
-----
+______________________________________________________________________
 
 ![Screenshot](assets/img/screenshot.png)
 
@@ -35,5 +35,4 @@ IBP comes with a variety of built-in filters (plugins) for image processing: Ada
 
 ## License
 
-This project is released under the MIT License. See the [LICENSE](https://github.com/twardoch/ibp/blob/master/LICENSE) file for details. 
-
+This project is released under the MIT License. See the [LICENSE](https://github.com/twardoch/ibp/blob/master/LICENSE) file for details.

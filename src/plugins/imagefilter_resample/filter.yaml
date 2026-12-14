@@ -1,5 +1,4 @@
-description: Resample the image to a new size using the selected resampling interpolation
-  mode
+description: Resample the image to a new size using the selected resampling interpolation mode
 example:
   height: 200
   heightmode: 1

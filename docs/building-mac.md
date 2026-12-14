@@ -5,11 +5,10 @@ title: 03 Building on macOS
 
 # [∞](#building-on-macos) Building on macOS
 
-- Run `./macos_prep.sh` to install prerequisites 
+- Run `./macos_prep.sh` to install prerequisites
 - Run `./macos_build.sh` to build the app into `./build/`
 - Run `./macos_app.sh` to build an .app into `./dist/`
 - Run `./macos_dmg.sh` to build a .dmg into `./dist/`
-
 
 ## [∞](#prerequisites) Prerequisites
 
@@ -107,7 +106,7 @@ This project uses several external libraries and tools, which you'll need to ins
 Homebrew is a popular package manager for macOS that simplifies the installation of software. It's highly recommended for managing development tools and libraries.
 
 - **Installation:**
-If you don't have Homebrew installed, open your terminal and run the following command:
+  If you don't have Homebrew installed, open your terminal and run the following command:
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -116,7 +115,7 @@ If you don't have Homebrew installed, open your terminal and run the following c
 This command downloads and executes the Homebrew installation script. Follow the on-screen instructions to complete the installation. You may need to add it to your `$PATH` if it's not added automatically. Usually, this will be indicated in the output after running the command.
 
 - **Verification:**
-After installation, verify it's working correctly by running:
+  After installation, verify it's working correctly by running:
 
 ```bash
 brew doctor
@@ -144,64 +143,83 @@ cmake --version
 
 - **Qt5:** This project requires Qt 5 for its user interface and core functionalities.
 - **Installation:**
+
 ```bash
 brew install qt@5
 brew link --force qt@5
 ```
--  Homebrew has changed how it handles Qt versions, and `qt@5` is now "keg-only", which means it's not automatically linked into `/usr/local`. You might need to force-link it as shown above, or adjust your `PATH` and other relevant environment variables. The `brew info qt@5` command can provide further guidance.
+
+- Homebrew has changed how it handles Qt versions, and `qt@5` is now "keg-only", which means it's not automatically linked into `/usr/local`. You might need to force-link it as shown above, or adjust your `PATH` and other relevant environment variables. The `brew info qt@5` command can provide further guidance.
 - **Verification:**
+
 ```bash
 qmake -v
 ```
+
 (Ensure that it's picking up the Qt 5 version, not another Qt version if you have others installed)
 
 - **lcms2 (Little CMS Color Management Library):** This library is used for color management.
 - **Installation:**
+
 ```bash
 brew install lcms2
 ```
+
 - **Verification:**
+
 ```bash
 pkg-config --modversion lcms2
 ```
 
 - **FreeImage:** This library is used for image loading and saving.
 - **Installation:**
+
 ```bash
 brew install freeimage
 ```
+
 - **Verification:**
+
 ```bash
 pkg-config --modversion freeimage
 ```
 
 - **OpenCV:** This library is used for image processing.
 - **Installation:**
+
 ```bash
 brew install opencv
 ```
+
 - **Verification:**
+
 ```bash
 pkg-config --modversion opencv4
 ```
 
 - **Eigen3:** This library is used for linear algebra operations, especially in the `misc` directory of your `src`.
 - **Installation:**
+
 ```bash
 brew install eigen
 ```
+
 - **Verification:**
-There isn't a direct `pkg-config` check for Eigen, but you can check if the headers are present, e.g.:
+  There isn't a direct `pkg-config` check for Eigen, but you can check if the headers are present, e.g.:
+
 ```bash
 ls /usr/local/include/eigen3/Eigen
 ```
 
 - **ITK (Insight Segmentation and Registration Toolkit):** Used in the `imagefilter_itkn4iihc` plugin.
 - **Installation:**
+
 ```bash
 brew install itk
 ```
+
 - **Verification:**
+
 ```bash
 pkg-config --modversion itk
 ```
@@ -216,7 +234,8 @@ pkg-config --modversion itk
 - The project's `CMakeLists.txt` files might reveal additional dependencies that are not explicitly mentioned in the `BUILDING.md`. You might encounter errors during the CMake configuration step if any of these are missing.
 
 **5. Development Environment (Optional but Recommended):**
- - **Xcode**: Install Xcode from the Mac App Store. This will provide you with the necessary compilers (Clang), build tools, and SDKs for macOS. After installation, open Xcode at least once to accept the license agreement. You may also need to install the command-line tools with `xcode-select --install`
+
+- **Xcode**: Install Xcode from the Mac App Store. This will provide you with the necessary compilers (Clang), build tools, and SDKs for macOS. After installation, open Xcode at least once to accept the license agreement. You may also need to install the command-line tools with `xcode-select --install`
 
 **Putting it All Together**
 
@@ -231,4 +250,3 @@ Once you have these prerequisites installed, you should be able to follow the in
 - If you have multiple versions of a library installed, the paths you provide to CMake must point to the correct versions.
 
 By following these steps, you should be well-equipped to build the Image Batch Processor project on macOS. Remember to consult the official documentation of Homebrew, CMake, and the individual libraries if you encounter any issues.
-

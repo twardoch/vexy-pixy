@@ -2,12 +2,12 @@
 
 Apply a matte to the image based on its HSL components
 
-| Input | Output |
-|--------|--------|
-| ![dog](../assets/img_in/dog.jpg) | ![dog_hslkeyer](../assets/img_out/dog_hslkeyer.jpg) |
+| Input                                  | Output                                                    |
+| -------------------------------------- | --------------------------------------------------------- |
+| ![dog](../assets/img_in/dog.jpg)       | ![dog_hslkeyer](../assets/img_out/dog_hslkeyer.jpg)       |
 | ![female](../assets/img_in/female.jpg) | ![female_hslkeyer](../assets/img_out/female_hslkeyer.jpg) |
-| ![male](../assets/img_in/male.jpg) | ![male_hslkeyer](../assets/img_out/male_hslkeyer.jpg) |
-| ![tree](../assets/img_in/tree.jpg) | ![tree_hslkeyer](../assets/img_out/tree_hslkeyer.jpg) |
+| ![male](../assets/img_in/male.jpg)     | ![male_hslkeyer](../assets/img_out/male_hslkeyer.jpg)     |
+| ![tree](../assets/img_in/tree.jpg)     | ![tree_hslkeyer](../assets/img_out/tree_hslkeyer.jpg)     |
 
 ### Configuration
 
